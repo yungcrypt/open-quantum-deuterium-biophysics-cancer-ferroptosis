@@ -25,7 +25,10 @@ This standalone, reproducible open-quantum biophysics package quantitatively res
    - **Escape Hatch #3 (Long-Term Covalent Isotopic Aging):** Open turnover caps cardiolipin enrichment at $1{,}382\;\mathrm{ppm}$ ($0.138\%$); non-renewing Rayleigh aging requires destroying $99.935\%$ of molecules to reach $10\%\;\mathrm{D}$.
    - **Escape Hatch #4 (Quantum Nuclear Spin & Hydration):** Exact Liouville-space Haberkorn flavin–superoxide radical-pair solver ($B_0 = 50\;\mu\mathrm{T}$, $^2\mathrm{H}$ quadrupole $200\;\mathrm{kHz}$) proves a genuine $-14.53\%$ single-site shift vs. $0.018\%$ ensemble ceiling ($N_{\rm hf} = 10$) and $4.64\;\mathrm{nm}$ vs. $0.40\;\mathrm{nm}$ water correlation gap.
 
-## Quick Reproduction (40/40 Automated Tests)
+5. **Module 6 (`src/a549_nanostring_empirical_audit.py`) — Empirical A549 NanoString Re-Analysis (`40–300 ppm`):**
+   - Tests the Erlang scaling law directly against the 102 consensus A549 cancer genes (`Csonka, Somlyai & Somlyai, IJMS 2026, 27, 2605`; raw data `Kovács et al., Cancer Control 2022`) matched 100% to GRCh38 genomic (`2.6–736 kb`), mRNA, and protein lengths: falsifies Erlang transcription at $7.4\text{--}15.6\sigma$ (`0/102` matching monotonicity, $r = -0.045, p = 0.65$ at `40 ppm`), and demonstrates that all 6 official NanoString housekeeping genes (`CLTC, GAPDH, GUSB, HPRT1, PGK1, TUBB`) jump `+45%` at `300 ppm`—with standard HK6 normalization halving `40 ppm` duplicate noise ($p = 3.29\times 10^{-7}$) and collapsing $\ge 1.5\times$ responders from `41/102 -> 1/102` (`300 ppm`) and `2/102 -> 0/102` (`40 ppm`).
+
+## Quick Reproduction (48/48 Automated Tests)
 
 ```bash
 python3 scripts/run_all_tests.py

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate 5 publication-grade vector PDF 1.4 figures for Paper XIV (zero external plot deps)."""
+"""Generate 6 publication-grade vector PDF 1.4 figures for Paper XIV (zero external plot deps)."""
 
 from __future__ import annotations
 
@@ -791,14 +791,180 @@ def make_fig5(esc: Dict, atp: Dict, rm: Dict):
     print("Wrote", out)
 
 
+def make_fig6(a549: Dict):
+    """Fig 6: Empirical A549 40/80/150/300 ppm NanoString Length-Scaling & HK6 Audit."""
+    recs = a549["records_102"]
+    W, H = 612.0, 268.0
+    c = PDFCanvas(W, H)
+    c.set_fill(1.0, 1.0, 1.0)
+    c.rect(0, 0, W, H, fill=True, stroke=False)
+
+    # Panel (a): log2(FC) vs log10(genomic_bp)
+    x0, y0, pw, ph = 48.0, 44.0, 265.0, 190.0
+    c.set_fill(0.985, 0.99, 0.995)
+    c.rect(x0, y0, pw, ph, fill=True, stroke=False)
+
+    def sx(bp: float) -> float:
+        return x0 + pw * ((math.log10(bp) - 3.3) / 2.7)
+
+    def sy(l2: float) -> float:
+        return y0 + ph * ((min(max(l2, -1.1), 1.2) + 1.1) / 2.3)
+
+    c.set_stroke(0.86, 0.88, 0.91, 0.5); c.set_dash("2 2")
+    for lv in [-1.0, -0.5, 0.5, 1.0]:
+        c.line(x0, sy(lv), x0 + pw, sy(lv))
+    for bp in [3e3, 1e4, 3e4, 1e5, 3e5, 1e6]:
+        c.line(sx(bp), y0, sx(bp), y0 + ph)
+    c.set_stroke(0.35, 0.35, 0.35, 0.8); c.set_dash("")
+    c.line(x0, sy(0.0), x0 + pw, sy(0.0))
+
+    # Erlang K=7, m=10 predicted 40 ppm curve
+    erl_pts = []
+    for k_i in range(60):
+        lv = 3.4 + (5.9 - 3.4) * k_i / 59.0
+        N = 10.0 ** lv
+        p_H = 0.10 / N
+        xm = p_H ** (-0.1) - 1.0
+        p_D = (1.0 + xm / 7.0) ** (-10.0)
+        dlnS = N * (150e-6 - 40e-6) * (p_D - p_H)
+        erl_pts.append((sx(N), sy(dlnS / math.log(2.0))))
+    c.set_stroke(0.08, 0.56, 0.24, 1.8); c.set_dash("4 2")
+    c.polyline(erl_pts)
+    c.set_dash("")
+
+    for x in recs:
+        px = sx(x["genomic_bp"])
+        c.set_fill(0.84, 0.22, 0.20)
+        c.circle(px, sy(math.log2(x["rel_300"])), 1.9, fill=True, stroke=False)
+        c.set_fill(0.14, 0.38, 0.78)
+        c.circle(px, sy(math.log2(x["rel_40"])), 1.9, fill=True, stroke=False)
+        c.set_fill(0.85, 0.58, 0.10)
+        c.circle(px, sy(math.log2(x["rel_80"])), 1.4, fill=True, stroke=False)
+
+    for gname in ("CEBPA", "IL6", "ABCB1", "PTPRG"):
+        x = next(r for r in recs if r["gene"] == gname)
+        px = sx(x["genomic_bp"])
+        c.set_fill(0.12, 0.12, 0.12)
+        if gname == "ABCB1":
+            c.text(px - 2, sy(math.log2(x["rel_80"])) - 9, "ABCB1 (211kb, 80ppm)", size=5.5, bold=True, align="center")
+        elif gname == "IL6":
+            c.text(px + 3, sy(math.log2(x["rel_300"])) + 4, "IL6 (6.1kb)", size=5.5, bold=True)
+        elif gname == "CEBPA":
+            c.text(px + 2, sy(math.log2(x["rel_40"])) - 9, "CEBPA (2.6kb)", size=5.5)
+        elif gname == "PTPRG":
+            c.text(px - 2, sy(math.log2(x["rel_40"])) - 9, "PTPRG (736kb)", size=5.5, align="right")
+
+    lx, ly = x0 + 5, y0 + ph - 52
+    c.set_fill(1.0, 1.0, 1.0); c.set_stroke(0.7, 0.7, 0.7, 0.7)
+    c.rect(lx, ly, 152, 47, fill=True, stroke=True)
+    leg = [
+        ((0.08, 0.56, 0.24), "4 2", "Erlang K=7, m=10 (40 ppm pred.)"),
+        ((0.84, 0.22, 0.20), None, "300 ppm raw (101/102 UP, med +43%)"),
+        ((0.14, 0.38, 0.78), None, "40 ppm raw (r=-0.045, p=0.65)"),
+        ((0.85, 0.58, 0.10), None, "80 ppm raw (r=+0.012, p=0.91)"),
+    ]
+    for i, (col, dash, lbl) in enumerate(leg):
+        yy = ly + 39 - i * 10.5
+        if dash:
+            c.set_stroke(*col, 1.5); c.set_dash(dash); c.line(lx + 4, yy, lx + 16, yy); c.set_dash("")
+        else:
+            c.set_fill(*col); c.circle(lx + 10, yy, 2.2, fill=True, stroke=False)
+        c.set_fill(0.1, 0.1, 0.1); c.text(lx + 19, yy - 2.2, lbl, size=5.4)
+
+    c.set_stroke(0.2, 0.2, 0.2, 0.9); c.rect(x0, y0, pw, ph, fill=False, stroke=True)
+    c.set_fill(0.1, 0.1, 0.1)
+    for bp, lbl in [(3e3, "3kb"), (1e4, "10kb"), (3e4, "30kb"), (1e5, "100kb"), (3e5, "300kb"), (1e6, "1Mb")]:
+        c.text(sx(bp), y0 - 11, lbl, size=6.6, align="center")
+    for lv in [-1.0, -0.5, 0.0, 0.5, 1.0]:
+        c.text(x0 - 4, sy(lv) - 2.3, f"{lv:+.1f}", size=6.6, align="right")
+    c.text(x0 + pw / 2, y0 + ph + 10, "(a) A549 Fold-Change vs. Genomic Length (102 Genes)", size=8.2, bold=True, align="center")
+    c.text(x0 + pw / 2, y0 - 25, "Canonical GRCh38 Genomic Length (bp, log scale)", size=7.4, align="center")
+    c.text(x0 - 34, y0 + ph / 2 - 36, "log2(Fold Change vs 150 ppm)", size=7.4, rotate=90)
+
+    # Panel (b): Raw vs Official NanoString HK6 Normalization
+    bx0, by0, bpw, bph = 368.0, 44.0, 228.0, 190.0
+    c.set_fill(0.985, 0.99, 0.995)
+    c.rect(bx0, by0, bpw, bph, fill=True, stroke=False)
+
+    def bsy(fc: float) -> float:
+        return by0 + bph * ((min(max(fc, 0.5), 1.8) - 0.5) / 1.3)
+
+    c.set_stroke(0.86, 0.88, 0.91, 0.5); c.set_dash("2 2")
+    for gv in [0.6, 0.8, 1.2, 1.4, 1.6]:
+        c.line(bx0, bsy(gv), bx0 + bpw, bsy(gv))
+    c.set_stroke(0.75, 0.25, 0.25, 0.7); c.set_dash("3 2")
+    c.line(bx0, bsy(1.5), bx0 + bpw, bsy(1.5))
+    c.line(bx0, bsy(1.0 / 1.5), bx0 + bpw, bsy(1.0 / 1.5))
+    c.set_stroke(0.25, 0.25, 0.25, 0.9); c.set_dash("")
+    c.line(bx0, bsy(1.0), bx0 + bpw, bsy(1.0))
+
+    def pct_vals(vals: List[float], ps: List[float]) -> List[float]:
+        s = sorted(vals)
+        n = len(s)
+        out_p = []
+        for p in ps:
+            idx = (n - 1) * p / 100.0
+            lo = int(math.floor(idx))
+            hi = min(lo + 1, n - 1)
+            frac = idx - lo
+            out_p.append(s[lo] * (1.0 - frac) + s[hi] * frac)
+        return out_p
+
+    groups = [
+        ("40 ppm\nRaw", [x["rel_40"] for x in recs], (0.72, 0.78, 0.88), (0.18, 0.36, 0.68), "2/102"),
+        ("40 ppm\nHK6", [x["hk6_40"] for x in recs], (0.78, 0.92, 0.82), (0.10, 0.50, 0.24), "0/102"),
+        ("80 ppm\nRaw", [x["rel_80"] for x in recs], (0.94, 0.84, 0.68), (0.76, 0.46, 0.08), "1/102"),
+        ("80 ppm\nHK6", [x["hk6_80"] for x in recs], (0.78, 0.92, 0.82), (0.10, 0.50, 0.24), "1/102"),
+        ("300 ppm\nRaw", [x["rel_300"] for x in recs], (0.95, 0.74, 0.74), (0.78, 0.16, 0.16), "41/102"),
+        ("300 ppm\nHK6", [x["hk6_300"] for x in recs], (0.78, 0.92, 0.82), (0.10, 0.50, 0.24), "1/102"),
+    ]
+    xs = [bx0 + 22, bx0 + 50, bx0 + 96, bx0 + 124, bx0 + 170, bx0 + 198]
+    for cx, (lbl, vals, fcol, scol, cnt_lbl) in zip(xs, groups):
+        q10, q25, q50, q75, q90 = pct_vals(vals, [10, 25, 50, 75, 90])
+        c.set_stroke(*scol, 1.1)
+        c.line(cx, bsy(q10), cx, bsy(q90))
+        c.line(cx - 5, bsy(q10), cx + 5, bsy(q10))
+        c.line(cx - 5, bsy(q90), cx + 5, bsy(q90))
+        c.set_fill(*fcol); c.set_stroke(*scol, 1.2)
+        c.rect(cx - 9, bsy(q25), 18, bsy(q75) - bsy(q25), fill=True, stroke=True)
+        c.set_stroke(*scol, 2.0)
+        c.line(cx - 9, bsy(q50), cx + 9, bsy(q50))
+        c.set_fill(*scol)
+        c.text(cx, bsy(q90) + 5, cnt_lbl, size=5.6, bold=True, align="center")
+        l1, l2 = lbl.split("\n")
+        c.set_fill(0.1, 0.1, 0.1)
+        c.text(cx, by0 - 10, l1, size=5.8, align="center")
+        c.text(cx, by0 - 18, l2, size=5.8, bold=(l2 == "HK6"), align="center")
+
+    c.set_fill(0.55, 0.10, 0.10)
+    c.text(bx0 + 170, bsy(1.73), "HK6: +45%", size=5.8, bold=True, align="center")
+    c.set_fill(0.08, 0.44, 0.20)
+    c.text(bx0 + 6, bsy(1.52), "1.5x threshold", size=5.5, bold=True)
+    c.text(bx0 + 6, bsy(0.61), "0.67x threshold", size=5.5, bold=True)
+
+    c.set_stroke(0.2, 0.2, 0.2, 0.9); c.rect(bx0, by0, bpw, bph, fill=False, stroke=True)
+    c.set_fill(0.1, 0.1, 0.1)
+    for gv in [0.6, 0.8, 1.0, 1.2, 1.4, 1.6, 1.8]:
+        c.text(bx0 - 4, bsy(gv) - 2.3, f"{gv:.1f}", size=6.6, align="right")
+    c.text(bx0 + bpw / 2, by0 + bph + 10, "(b) Raw vs. Official NanoString HK6 Normalization", size=8.2, bold=True, align="center")
+    c.text(bx0 + bpw / 2, by0 - 28, "Condition (Raw Counts vs. HK6-Normalized; labels = >=1.5x)", size=6.6, align="center")
+    c.text(bx0 - 32, by0 + bph / 2 - 36, "Relative Fold Change vs 150 ppm", size=7.4, rotate=90)
+
+    out = OUT_DIR / "fig6_a549_nanostring_empirical_audit.pdf"
+    c.save(out)
+    print("Wrote", out)
+
+
 if __name__ == "__main__":
     atp = json.loads((RES_DIR / "atp_mito_nogo_audit.json").read_text(encoding="utf-8"))
     rm = json.loads((RES_DIR / "rirr_metabolomics_audit.json").read_text(encoding="utf-8"))
     fer = json.loads((RES_DIR / "ferroptosis_unified_audit.json").read_text(encoding="utf-8"))
     esc = json.loads((RES_DIR / "escape_hatches_audit.json").read_text(encoding="utf-8"))
+    a549 = json.loads((RES_DIR / "a549_empirical_audit.json").read_text(encoding="utf-8"))
     make_fig1(atp)
     make_fig2(rm)
     make_fig3(fer)
     make_fig4(fer)
     make_fig5(esc, atp, rm)
-    print("All 5 Paper XIV vector PDF figures generated cleanly.")
+    make_fig6(a549)
+    print("All 6 Paper XIV vector PDF figures generated cleanly.")

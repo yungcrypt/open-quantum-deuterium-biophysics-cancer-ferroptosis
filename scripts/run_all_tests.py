@@ -6,7 +6,8 @@ Unified Automated Verification Suite for Paper XIV:
   - 8 tests on Module 2B (Label-Free Natural-Abundance delta^2H Cancer Metabolomics)
   - 8 tests on Module 3 (Isotope-Gated Selective Cancer Ferroptosis & Unified Map)
   - 8 tests on Module 5 (Four Collective & Non-Equilibrium Escape Hatches)
-Total: 40 automated verification tests.
+  - 8 tests on Module 6 (Empirical A549 40/80/150/300 ppm NanoString Length & HK6 Audit)
+Total: 48 automated verification tests.
 
 Author: Peyton Randolph Barrett (Independent Theoretical Physics Research)
 """
@@ -24,14 +25,16 @@ from atp_synthase_and_mito_water import run_atp_and_mito_audit
 from rirr_bistable_and_2h_metabolomics import run_rirr_and_metabolomics_audit
 from isotope_gated_ferroptosis import run_ferroptosis_and_unified_audit
 from escape_hatches_audit import run_all_escape_hatches
+from a549_nanostring_empirical_audit import run_a549_empirical_audit
 
 
 def run_all_tests() -> bool:
-    print("Running Paper XIV Open-Quantum Deuterium Biophysics Verification Suite (40 Tests)...")
+    print("Running Paper XIV Open-Quantum Deuterium Biophysics Verification Suite (48 Tests)...")
     atp = run_atp_and_mito_audit()
     rm = run_rirr_and_metabolomics_audit()
     fer = run_ferroptosis_and_unified_audit(kie_atp=atp["kie_f0_openq"])
     esc = run_all_escape_hatches()
+    a549 = run_a549_empirical_audit()
 
     res_dir = ROOT / "results"
     res_dir.mkdir(parents=True, exist_ok=True)
@@ -39,6 +42,7 @@ def run_all_tests() -> bool:
     (res_dir / "rirr_metabolomics_audit.json").write_text(json.dumps(rm, indent=2), encoding="utf-8")
     (res_dir / "ferroptosis_unified_audit.json").write_text(json.dumps(fer, indent=2), encoding="utf-8")
     (res_dir / "escape_hatches_audit.json").write_text(json.dumps(esc, indent=2), encoding="utf-8")
+    (res_dir / "a549_empirical_audit.json").write_text(json.dumps(a549, indent=2), encoding="utf-8")
 
     passed = 0
     total = 0
@@ -241,6 +245,47 @@ def run_all_tests() -> bool:
     check("E08_NuclearSpin_150ppm_Ensemble_Sub0_05Pct_And_HydrationGap",
           rp5["ensemble_150_25_N10_pct"] < 0.05 and h4["mean_DD_spacing_150ppm_nm"] > 4.0 and h4["perturbed_water_vol_pct"] < 1.0,
           f"N_hf=10 150->25 ensemble={rp5['ensemble_150_25_N10_pct']:.4f}%, r_DD={h4['mean_DD_spacing_150ppm_nm']:.2f} nm vs xi={h4['water_hbond_corr_nm']:.2f} nm")
+
+    # --- SECTION N: EMPIRICAL A549 NANOSTRING LENGTH & HK6 AUDIT (8 TESTS) ---
+    sm = a549["sign_monotonicity"]
+    check("N01_A549_Zero_Genes_Obey_Erlang_Sign_And_Monotonicity",
+          sm["n_genes"] == 102 and sm["strict_erlang_monotonic"] == 0 and sm["count_300_up"] >= 100,
+          f"0/102 strict Erlang (40>80>150>300); 101/102 UP at 300 ppm, {sm['count_40_down']}/102 DOWN at 40 ppm")
+
+    cg = a549["length_correlations"]["genomic_bp"]
+    check("N02_A549_DDW_Zero_Correlation_With_Genomic_Length",
+          abs(cg["rel_40"]["pearson_r"]) < 0.10 and cg["rel_40"]["pearson_p"] > 0.30 and abs(cg["rel_80"]["pearson_r"]) < 0.10 and cg["rel_80"]["pearson_p"] > 0.30,
+          f"40 ppm r={cg['rel_40']['pearson_r']:+.3f} (p={cg['rel_40']['pearson_p']:.3f}), 80 ppm r={cg['rel_80']['pearson_r']:+.3f} (p={cg['rel_80']['pearson_p']:.3f})")
+
+    cm = a549["length_correlations"]["mrna_nt"]
+    cp = a549["length_correlations"]["protein_aa"]
+    check("N03_A549_Zero_Correlation_With_mRNA_And_Protein_Length",
+          all(cm[k]["pearson_p"] > 0.15 and cp[k]["pearson_p"] > 0.15 for k in ("rel_40", "rel_80", "rel_300")),
+          f"mRNA p=({cm['rel_40']['pearson_p']:.2f},{cm['rel_80']['pearson_p']:.2f},{cm['rel_300']['pearson_p']:.2f}), prot p=({cp['rel_40']['pearson_p']:.2f},{cp['rel_80']['pearson_p']:.2f},{cp['rel_300']['pearson_p']:.2f})")
+
+    pl = a549["power_law_slope"]
+    check("N04_Erlang_PowerLaw_Slope_Rejected_Over_7Sigma",
+          pl["40"]["sigma_reject_K5"] > 10.0 and pl["80"]["sigma_reject_K5"] > 7.0 and pl["300"]["sigma_reject_K5"] > 12.0,
+          f"Rejections vs Erlang K=5 (0.80): 40ppm={pl['40']['sigma_reject_K5']:.1f}s, 80ppm={pl['80']['sigma_reject_K5']:.1f}s, 300ppm={pl['300']['sigma_reject_K5']:.1f}s")
+
+    svl = a549["short_vs_ultralong"]
+    check("N05_Short_10kb_vs_UltraLong_100kb_Indistinguishable_Under_DDW",
+          svl["40"]["mwu_p"] > 0.30 and svl["80"]["mwu_p"] > 0.30,
+          f"40 ppm short={svl['40']['short_median_fc']:.3f} vs >100kb={svl['40']['ultralong_median_fc']:.3f} (p={svl['40']['mwu_p']:.3f})")
+
+    check("N06_All_6_NanoString_HK_Genes_Shift_Up_At_300ppm",
+          all(v > 1.25 for v in a549["hk6_300_ratios"].values()) and 1.40 <= a549["hk6_300_geomean"] <= 1.50 and a549["dup40_loading_ratio"] > 1.45,
+          f"HK6 300/150 geomean={a549['hk6_300_geomean']:.3f} (all 6 >1.29), raw 40/1 vs 40/2 ratio={a549['dup40_loading_ratio']:.2f}x")
+
+    d40 = a549["duplicate_cv_audit"]["40"]
+    check("N07_HK6_Normalization_Halves_40ppm_Technical_Duplicate_Error",
+          d40["hk6_median_cv"] < 0.5 * d40["raw_median_cv"] and d40["wilcoxon_p"] < 1e-5,
+          f"40 ppm median dup CV: {d40['raw_median_cv']:.4f} -> {d40['hk6_median_cv']:.4f} (Wilcoxon p={d40['wilcoxon_p']:.2e})")
+
+    ns = a549["raw_vs_hk6_summary"]
+    check("N08_HK6_Normalization_Collapses_300ppm_Surge_From_41_To_1_Gene",
+          ns["300"]["raw_ge_1p5_count"] >= 40 and ns["300"]["hk6_ge_1p5_count"] <= 1 and ns["40"]["hk6_ge_1p5_count"] == 0 and abs(ns["300"]["hk6_median"] - 1.0) < 0.02,
+          f"300 ppm >=1.5x: {ns['300']['raw_ge_1p5_count']} -> {ns['300']['hk6_ge_1p5_count']} (med={ns['300']['hk6_median']:.4f}); 40 ppm: {ns['40']['raw_ge_1p5_count']} -> {ns['40']['hk6_ge_1p5_count']}")
 
     print(f"\nPAPER XIV SUMMARY: {passed}/{total} tests PASSED.")
     return passed == total
