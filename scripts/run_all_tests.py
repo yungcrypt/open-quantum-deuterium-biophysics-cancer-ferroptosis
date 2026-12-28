@@ -5,7 +5,8 @@ Unified Automated Verification Suite for Paper XIV:
   - 8 tests on Module 1B & 2A (AQP8 Mitochondrial Water Washout + RIRR Saddle-Node Smearing)
   - 8 tests on Module 2B (Label-Free Natural-Abundance delta^2H Cancer Metabolomics)
   - 8 tests on Module 3 (Isotope-Gated Selective Cancer Ferroptosis & Unified Map)
-Total: 32 automated verification tests.
+  - 8 tests on Module 5 (Four Collective & Non-Equilibrium Escape Hatches)
+Total: 40 automated verification tests.
 
 Author: Peyton Randolph Barrett (Independent Theoretical Physics Research)
 """
@@ -22,19 +23,22 @@ sys.path.insert(0, str(ROOT / "src"))
 from atp_synthase_and_mito_water import run_atp_and_mito_audit
 from rirr_bistable_and_2h_metabolomics import run_rirr_and_metabolomics_audit
 from isotope_gated_ferroptosis import run_ferroptosis_and_unified_audit
+from escape_hatches_audit import run_all_escape_hatches
 
 
 def run_all_tests() -> bool:
-    print("Running Paper XIV Open-Quantum Deuterium Biophysics Verification Suite (32 Tests)...")
+    print("Running Paper XIV Open-Quantum Deuterium Biophysics Verification Suite (40 Tests)...")
     atp = run_atp_and_mito_audit()
     rm = run_rirr_and_metabolomics_audit()
     fer = run_ferroptosis_and_unified_audit(kie_atp=atp["kie_f0_openq"])
+    esc = run_all_escape_hatches()
 
     res_dir = ROOT / "results"
     res_dir.mkdir(parents=True, exist_ok=True)
     (res_dir / "atp_mito_nogo_audit.json").write_text(json.dumps(atp, indent=2), encoding="utf-8")
     (res_dir / "rirr_metabolomics_audit.json").write_text(json.dumps(rm, indent=2), encoding="utf-8")
     (res_dir / "ferroptosis_unified_audit.json").write_text(json.dumps(fer, indent=2), encoding="utf-8")
+    (res_dir / "escape_hatches_audit.json").write_text(json.dumps(esc, indent=2), encoding="utf-8")
 
     passed = 0
     total = 0
@@ -189,6 +193,54 @@ def run_all_tests() -> bool:
     check("F08_All_4_Channels_Macroscopic_At_20Pct_Deuteration",
           all(r["shift_20pct_D_pct"] < -60.0 for r in um),
           f"20% D slowdown range: {min(r['shift_20pct_D_pct'] for r in um):.1f}% to {max(r['shift_20pct_D_pct'] for r in um):.1f}%")
+
+    # --- SECTION E: FOUR COLLECTIVE & NON-EQUILIBRIUM ESCAPE HATCHES (8 TESTS) ---
+    h1 = esc["hatch_1_giant_complex"]
+    h2 = esc["hatch_2_transient_nhe1"]
+    h3 = esc["hatch_3_covalent_aging"]
+    h4 = esc["hatch_4_nuclear_spin"]
+
+    e_m1 = h1["erlang_1B"]["10000"]["1"]["10.00"]["gain_150_25_pct"]
+    e_s10 = next(r["gain_150_25_pct"] for r in h1["serial_1A"] if abs(r["K"] - 10.0) < 1e-9)
+    check("E01_Serial_And_Poisson_m1_Abort_Sub0_2Pct",
+          e_s10 < 0.2 and e_m1 < 0.05,
+          f"Serial 10k (K=10): +{e_s10:.4f}%, m=1 Poisson abort (K=10): +{e_m1:.4f}%")
+
+    mc = h1["erlang_mc_verify"]
+    check("E02_Erlang_m10_Tail_Amplification_Matches_50k_MC",
+          mc["gain_150_25_pct"] > 15.0 and abs(mc["gain_150_25_pct"] - mc["analytic_gain_150_25_pct"]) < 1.0,
+          f"N=10k, m=10, K=10: analytic=+{mc['analytic_gain_150_25_pct']:.2f}% vs MC=+{mc['gain_150_25_pct']:.2f}%")
+
+    e_100k_k7 = h1["erlang_1B"]["100000"]["10"]["7.00"]["gain_150_25_pct"]
+    e_k13_inf = h1["erlang_1B"]["10000"]["inf"]["1.30"]["gain_150_25_pct"]
+    castro_mg_100k = h1["castro_2007_two_proton"]["Mg2+_physiol"]["100000"]["gain_pct"]["10"]
+    check("E03_Erlang_Requires_Primary_KIE_Not_Secondary_Or_Split",
+          e_100k_k7 > 35.0 and e_k13_inf < 0.1 and castro_mg_100k < 1.0,
+          f"N=100k m=10 K=7: +{e_100k_k7:.1f}%, K=1.3 m=inf: +{e_k13_inf:.3f}%, Castro+07 Mg2+ split: +{castro_mg_100k:.2f}%")
+
+    tasep_20 = next(r for r in h1["tasep_1C"] if r["L"] == 20 and abs(r["K"] - 29.3) < 0.1)
+    check("E04_TASEP_SingleFile_ProtonWire_Sub2_5Pct",
+          1.0 < tasep_20["c_eff"] < 10.0 and tasep_20["gain_150_25_pct"] < 2.5,
+          f"L=20, K=29.3x TASEP c_eff={tasep_20['c_eff']:.2f}, 150->25 gain=+{tasep_20['gain_150_25_pct']:.3f}%")
+
+    nhe30 = next(r for r in h2["nhe1_sweeps"] if abs(r["K_NHE1"] - 30.0) < 1e-9)
+    check("E05_Transient_NHE1_pH_Shock_Sub1e3_And_Unphysical_Kreq",
+          nhe30["peak_transient_delta_pH"] < 1e-3 and h2["K_NHE1_required_for_0p10_pH"] > 5000.0 and nhe30["amide_outgassing_excess_ppm"] < 1e-3,
+          f"K=30 peak dpH=+{nhe30['peak_transient_delta_pH']:.2e}, amide excess={nhe30['amide_outgassing_excess_ppm']:.2e} ppm, K_req(0.10 pH)={h2['K_NHE1_required_for_0p10_pH']:.0f}x")
+
+    cardio = next(r for r in h3["open_turnover"] if "Cardiolipin" in r["pool"])
+    check("E06_Covalent_Isotopic_Aging_Capped_Under_0_2Pct",
+          cardio["x_D_150ppm_ppm"] < 2000.0 and h3["destroyed_pct_for_10pct_D"] > 99.9,
+          f"Cardiolipin x_ss(150ppm)={cardio['x_D_150ppm_ppm']:.1f} ppm ({cardio['x_D_150ppm']*100:.3f}%), Rayleigh 10% D needs {h3['destroyed_pct_for_10pct_D']:.3f}% destroyed")
+
+    rp5 = next(r for r in h4["radical_pair_sweeps"] if abs(r["k_rate_s_inv"] - 5.0e6) < 1.0)
+    check("E07_Haberkorn_RadicalPair_Probability_Conservation_And_SingleSite",
+          abs((rp5["phi_S_1H"] + rp5["phi_T_1H"]) - 1.0) < 1e-10 and abs((rp5["phi_S_2H"] + rp5["phi_T_2H"]) - 1.0) < 1e-10 and abs(rp5["single_site_shift_pct"]) > 10.0,
+          f"Phi_S+Phi_T=1 exact, single-site 1H->2H shift={rp5['single_site_shift_pct']:+.2f}%")
+
+    check("E08_NuclearSpin_150ppm_Ensemble_Sub0_05Pct_And_HydrationGap",
+          rp5["ensemble_150_25_N10_pct"] < 0.05 and h4["mean_DD_spacing_150ppm_nm"] > 4.0 and h4["perturbed_water_vol_pct"] < 1.0,
+          f"N_hf=10 150->25 ensemble={rp5['ensemble_150_25_N10_pct']:.4f}%, r_DD={h4['mean_DD_spacing_150ppm_nm']:.2f} nm vs xi={h4['water_hbond_corr_nm']:.2f} nm")
 
     print(f"\nPAPER XIV SUMMARY: {passed}/{total} tests PASSED.")
     return passed == total

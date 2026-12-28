@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate 4 publication-grade vector PDF 1.4 figures for Paper XIV (zero external plot deps)."""
+"""Generate 5 publication-grade vector PDF 1.4 figures for Paper XIV (zero external plot deps)."""
 
 from __future__ import annotations
 
@@ -624,12 +624,181 @@ def make_fig4(fer: Dict):
     print("Wrote", out)
 
 
+def make_fig5(esc: Dict, atp: Dict, rm: Dict):
+    """Fig 5: Four Collective/Non-Equilibrium Escape Hatches & Multi-Stage Erlang Loophole."""
+    W, H = 612.0, 262.0
+    c = PDFCanvas(W, H)
+    c.set_fill(1.0, 1.0, 1.0)
+    c.rect(0, 0, W, H, fill=True, stroke=False)
+
+    # --- Panel (a): Erlang-m Deadline Tail-Amplification (150 -> 25 ppm survival gain %) ---
+    x0, y0, pw, ph = 48.0, 44.0, 240.0, 186.0
+    c.set_fill(0.985, 0.99, 0.995)
+    c.rect(x0, y0, pw, ph, fill=True, stroke=False)
+
+    m_vals = [1, 2, 3, 4, 5, 6, 8, 10, 20]
+
+    def sx(m_val: float) -> float:
+        # Smooth log-ish mapping of m in [1, 20]
+        return x0 + pw * (math.log10(m_val) / math.log10(20.0))
+
+    def sy(gain_pct: float) -> float:
+        # Linear y from 0 to 60%
+        return y0 + ph * (min(max(gain_pct, 0.0), 60.0) / 60.0)
+
+    # Shaded >= 10% Macroscopic Loophole zone
+    c.set_fill(0.88, 0.96, 0.90)
+    c.rect(x0, sy(10.0), pw, sy(60.0) - sy(10.0), fill=True, stroke=False)
+
+    # Grid lines
+    c.set_stroke(0.85, 0.87, 0.90, 0.5)
+    c.set_dash("2 2")
+    for gv in [10, 20, 30, 40, 50]:
+        yy = sy(gv)
+        c.line(x0, yy, x0 + pw, yy)
+    for mv in [1, 2, 3, 5, 8, 10, 20]:
+        xx = sx(mv)
+        c.line(xx, y0, xx, y0 + ph)
+
+    # 10% threshold line
+    c.set_stroke(0.10, 0.52, 0.24, 1.0)
+    c.set_dash("4 2")
+    c.line(x0, sy(10.0), x0 + pw, sy(10.0))
+    c.set_dash("")
+
+    # Curves from escape_hatches_audit.json
+    e10k = esc["hatch_1_giant_complex"]["erlang_1B"]["10000"]
+    e100k = esc["hatch_1_giant_complex"]["erlang_1B"]["100000"]
+
+    curves = [
+        (e100k, "7.00", (0.10, 0.26, 0.62), "4 2", 1.7, "N=10^5, K=7x (long gene)"),
+        (e10k, "10.00", (0.78, 0.14, 0.16), "", 1.8, "N=10^4, K=10x (primary)"),
+        (e10k, "7.00", (0.86, 0.48, 0.08), "", 1.5, "N=10^4, K=7x (primary)"),
+        (e100k, "5.00", (0.08, 0.52, 0.36), "4 2", 1.4, "N=10^5, K=5x"),
+        (e10k, "3.00", (0.45, 0.45, 0.50), "", 1.2, "N=10^4, K=3x / Castro Mg2+"),
+    ]
+    for grid, k_str, col, dash, lw, _lbl in curves:
+        pts = [(sx(m), sy(grid[str(m)][k_str]["gain_150_25_pct"])) for m in m_vals]
+        c.set_stroke(*col, lw)
+        c.set_dash(dash)
+        c.polyline(pts)
+        c.set_dash("")
+        c.set_fill(*col)
+        for px, py in pts:
+            if y0 <= py <= y0 + ph:
+                c.circle(px, py, 2.0, fill=True, stroke=False)
+
+    # MC verification star/dot at m=10, N=10k, K=10
+    mc_g = esc["hatch_1_giant_complex"]["erlang_mc_verify"]["gain_150_25_pct"]
+    c.set_fill(1.0, 0.95, 0.2); c.set_stroke(0.1, 0.1, 0.1, 0.9)
+    c.circle(sx(10), sy(mc_g), 3.3, fill=True, stroke=True)
+
+    # Callout labels
+    c.set_fill(0.08, 0.44, 0.20)
+    c.text(x0 + 6, sy(54.0), "Macroscopic Loophole (>=10%)", size=6.6, bold=True)
+    c.set_fill(0.55, 0.12, 0.12)
+    c.text(sx(1.06), sy(3.0), "m=1 Poisson: 0.01%", size=6.2, bold=True)
+
+    # Legend top-left below banner
+    lx, ly = x0 + 6, y0 + 100
+    c.set_fill(1.0, 1.0, 1.0); c.set_stroke(0.7, 0.7, 0.7, 0.7)
+    c.rect(lx, ly, 134, 62, fill=True, stroke=True)
+    for idx, (_g, _k, col, dash, lw, lbl) in enumerate(curves):
+        yy = ly + 53 - idx * 11.5
+        c.set_stroke(*col, lw); c.set_dash(dash); c.line(lx + 4, yy, lx + 18, yy)
+        c.set_dash(""); c.set_fill(0.1, 0.1, 0.1); c.text(lx + 21, yy - 2.2, lbl, size=5.7)
+
+    # Axes & ticks panel (a)
+    c.set_stroke(0.2, 0.2, 0.2, 0.9); c.set_dash(""); c.rect(x0, y0, pw, ph, fill=False, stroke=True)
+    c.set_fill(0.1, 0.1, 0.1)
+    for mv in [1, 2, 3, 5, 8, 10, 20]:
+        c.text(sx(mv), y0 - 11, str(mv), size=7.0, align="center")
+    for gv in [0, 10, 20, 30, 40, 50, 60]:
+        c.text(x0 - 5, sy(gv) - 2.3, f"{gv}%", size=6.8, align="right")
+    c.text(x0 + pw / 2, y0 + ph + 10, "(a) Sole Loophole: Multi-Stage Erlang Checkpoint", size=8.3, bold=True, align="center")
+    c.text(x0 + pw / 2, y0 - 25, "Irreversible Checkpoint Stages m (log scale)", size=7.5, align="center")
+    c.text(x0 - 34, y0 + ph / 2 - 42, "150->25 ppm Survival Gain (%)", size=7.5, rotate=90)
+
+    # --- Panel (b): Master 9-Mechanism Log-Scale Classification (150 -> 25 ppm %) ---
+    bx0, by0, bpw, bph = 378.0, 44.0, 218.0, 186.0
+    c.set_fill(0.985, 0.99, 0.995)
+    c.rect(bx0, by0, bpw, bph, fill=True, stroke=False)
+
+    # Extract exact numbers
+    val_spin = esc["hatch_4_nuclear_spin"]["radical_pair_sweeps"][1]["ensemble_150_25_N10_pct"]
+    val_m1 = e10k["1"]["10.00"]["gain_150_25_pct"]
+    val_serial = next(r["gain_150_25_pct"] for r in esc["hatch_1_giant_complex"]["serial_1A"] if abs(r["K"] - 10.0) < 1e-9)
+    val_cardio = esc["hatch_3_covalent_aging"]["open_turnover"][2]["x_D_150ppm"] * 100.0
+    val_atp = atp["ddw_150_to_25_gain_openq_upper_pct"]
+    val_nhe_frac = (esc["hatch_2_transient_nhe1"]["nhe1_sweeps"][2]["peak_transient_delta_pH"] / 0.10) * 100.0
+    val_rirr = next(r["flip_atp_ddw_pct"] for r in rm["smearing_rows"] if abs(r["CV"] - 0.15) < 1e-6)
+    val_tasep = next(r["gain_150_25_pct"] for r in esc["hatch_1_giant_complex"]["tasep_1C"] if r["L"] == 20 and abs(r["K"] - 29.3) < 0.1)
+    val_erl10k = e10k["10"]["10.00"]["gain_150_25_pct"]
+    val_erl100k = e100k["10"]["7.00"]["gain_150_25_pct"]
+
+    bars = [
+        ("Erlang m=10, K=7 (100k)", val_erl100k, (0.08, 0.56, 0.28)),
+        ("Erlang m=10, K=10 (10k)", val_erl10k, (0.14, 0.66, 0.36)),
+        ("TASEP 20-site wire", val_tasep, (0.85, 0.52, 0.10)),
+        ("RIRR saddle-node (15%)", val_rirr, (0.82, 0.34, 0.14)),
+        ("NHE1 shock (% of 0.1pH)", val_nhe_frac, (0.78, 0.24, 0.18)),
+        ("ATP c8-ring (100% H+)", val_atp, (0.76, 0.18, 0.18)),
+        ("Cardiolipin aging (%D)", val_cardio, (0.72, 0.16, 0.22)),
+        ("Serial 10k-bond (K=10)", val_serial, (0.68, 0.16, 0.26)),
+        ("Nuclear spin RP (N=10)", val_spin, (0.62, 0.16, 0.30)),
+        ("m=1 Poisson abort", val_m1, (0.55, 0.16, 0.32)),
+    ]
+
+    # Log10 x-axis from 1e-2% (-2) to 1e2% (+2)
+    def bsx(pct: float) -> float:
+        lv = math.log10(max(pct, 0.01))
+        return bx0 + bpw * ((lv + 2.0) / 4.0)
+
+    # Shaded >= 10% zone on right
+    c.set_fill(0.88, 0.96, 0.90)
+    c.rect(bsx(10.0), by0, bx0 + bpw - bsx(10.0), bph, fill=True, stroke=False)
+
+    # Vertical grid lines
+    c.set_stroke(0.85, 0.87, 0.90, 0.5); c.set_dash("2 2")
+    for tv in [0.01, 0.1, 1.0, 10.0, 100.0]:
+        c.line(bsx(tv), by0, bsx(tv), by0 + bph)
+    c.set_stroke(0.10, 0.52, 0.24, 1.0); c.set_dash("4 2")
+    c.line(bsx(10.0), by0, bsx(10.0), by0 + bph)
+    c.set_dash("")
+
+    n_b = len(bars)
+    row_h = bph / n_b
+    for idx, (lbl, val, col) in enumerate(bars):
+        cy = by0 + bph - (idx + 0.5) * row_h
+        bh = row_h * 0.60
+        x_end = bsx(val)
+        c.set_fill(*col)
+        c.rect(bx0, cy - bh / 2, max(x_end - bx0, 1.5), bh, fill=True, stroke=False)
+        c.set_fill(0.12, 0.12, 0.12)
+        c.text(bx0 - 4, cy - 2.3, lbl, size=6.0, bold=(idx < 2), align="right")
+        val_txt = f"{val:.1f}%" if val >= 1.0 else (f"{val:.2f}%" if val >= 0.1 else f"{val:.3f}%")
+        c.text(min(x_end + 3, bx0 + bpw - 24), cy - 2.3, val_txt, size=5.8, bold=(idx < 2))
+
+    c.set_stroke(0.2, 0.2, 0.2, 0.9); c.rect(bx0, by0, bpw, bph, fill=False, stroke=True)
+    c.set_fill(0.1, 0.1, 0.1)
+    for tv, tlbl in [(0.01, "0.01%"), (0.1, "0.1%"), (1.0, "1%"), (10.0, "10%"), (100.0, "100%")]:
+        c.text(bsx(tv), by0 - 11, tlbl, size=6.8, align="center")
+    c.text(bx0 + bpw / 2, by0 + bph + 10, "(b) Master Classification of 150->25 ppm Routes", size=8.3, bold=True, align="center")
+    c.text(bx0 + bpw / 2, by0 - 25, "Predicted Macroscopic Response (%, log scale)", size=7.5, align="center")
+
+    out = OUT_DIR / "fig5_escape_hatches_and_erlang_theorem.pdf"
+    c.save(out)
+    print("Wrote", out)
+
+
 if __name__ == "__main__":
     atp = json.loads((RES_DIR / "atp_mito_nogo_audit.json").read_text(encoding="utf-8"))
     rm = json.loads((RES_DIR / "rirr_metabolomics_audit.json").read_text(encoding="utf-8"))
     fer = json.loads((RES_DIR / "ferroptosis_unified_audit.json").read_text(encoding="utf-8"))
+    esc = json.loads((RES_DIR / "escape_hatches_audit.json").read_text(encoding="utf-8"))
     make_fig1(atp)
     make_fig2(rm)
     make_fig3(fer)
     make_fig4(fer)
-    print("All 4 Paper XIV vector PDF figures generated cleanly.")
+    make_fig5(esc, atp, rm)
+    print("All 5 Paper XIV vector PDF figures generated cleanly.")

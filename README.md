@@ -19,7 +19,13 @@ This standalone, reproducible open-quantum biophysics package quantitatively res
    - Theoretical prediction of a calibrated partial-dose 2D $(x_D, \text{GPX4-inhibition})$ **Golden Selective Window** ($R_0^{\rm health} < 1 < R_0^{\rm tumor}$) across $35\text{--}85\%$ RSL3—contrasting with saturating anti-ferroptotic D-PUFA rescue (`Yang+16`)—amplifying tumor-to-healthy selectivity from $1.9\text{--}3.6\times$ to $16{,}834\text{--}18{,}810\times$ in the mean-field model (plus a $3{,}493\times$ differential membrane-turnover bonus at $24\%$ healthy vs. $14.4\%$ tumor D-PUFA), motivating direct 2D dose-titration preclinical validation.
    - Unified 4-channel biological deuterium map across $25\;\mathrm{ppm} \to 50\%\;\mathrm{D}_2\mathrm{O}$ (ATP synthase, bis-allylic LPO, Paper XIII 2D `5mC–G` DNA tunneling, SLO-1 lipoxygenase).
 
-## Quick Reproduction (32/32 Automated Tests)
+4. **Module 5 (`src/escape_hatches_audit.py`) — Master Audit of Four Collective & Non-Equilibrium Escape Hatches:**
+   - **Escape Hatch #1 (Giant $10^4\text{--}10^5$-Bond Combinatorics):** Closes serial additive traversal ($+0.11\text{--}0.35\%$), exact Gillespie TASEP single-file $L$-site proton wires ($+0.18\text{--}1.51\%$), and $m=1$ Poisson aborts ($+0.011\%$), while proving the **sole surviving mathematical loophole**: multi-stage Erlang deadline tail-amplification ($m \ge 6\text{--}10$, unsplit single-proton primary $K \ge 5\text{--}10\times$) obeying $\Delta \ln S \approx \alpha_0^{1/K}\Delta f_D N^{1-1/K}$ ($+19.3\%$ at $N=10^4, m=10, K=10$, verified by $50{,}000$-complex MC $+18.97\%$; $+43.3\%$ at $N=10^5, m=10, K=7$; contrasted against Castro *et al.* 2007 PNAS split two-proton polymerase SDIE).
+   - **Escape Hatch #2 (Transient Step-Down `NHE1` / $\mathrm{pH}_i$ Shock):** Coupled 3-compartment ODE ($\tau_w = 133\;\mathrm{ms}$, buried amide outgassing $5.38\times 10^{-5}\;\mathrm{ppm}$, $n_H = 2.5$) bounds peak transient $\Delta \mathrm{pH}_i \le +6.26\times 10^{-4}$ even at $K_{\rm NHE1} = 30\times$ (requiring $K_{\rm NHE1} \ge 7{,}375\times$ for $\Delta \mathrm{pH}_i = +0.10$).
+   - **Escape Hatch #3 (Long-Term Covalent Isotopic Aging):** Open turnover caps cardiolipin enrichment at $1{,}382\;\mathrm{ppm}$ ($0.138\%$); non-renewing Rayleigh aging requires destroying $99.935\%$ of molecules to reach $10\%\;\mathrm{D}$.
+   - **Escape Hatch #4 (Quantum Nuclear Spin & Hydration):** Exact Liouville-space Haberkorn flavin–superoxide radical-pair solver ($B_0 = 50\;\mu\mathrm{T}$, $^2\mathrm{H}$ quadrupole $200\;\mathrm{kHz}$) proves a genuine $-14.53\%$ single-site shift vs. $0.018\%$ ensemble ceiling ($N_{\rm hf} = 10$) and $4.64\;\mathrm{nm}$ vs. $0.40\;\mathrm{nm}$ water correlation gap.
+
+## Quick Reproduction (40/40 Automated Tests)
 
 ```bash
 python3 scripts/run_all_tests.py
