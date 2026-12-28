@@ -1,0 +1,456 @@
+{
+  "temp_K": 310.0,
+  "bis_allylic_H": {
+    "V_f_eV": 0.46708419073246493,
+    "V_r_eV": 0.6467882192554208,
+    "dE_eV": -0.17970402852295592,
+    "k_f_s": 1781692234.4984336,
+    "k_r_s": 3360289.160995151,
+    "k_relax_s": 1785052523.6594288,
+    "P_right_eq": 0.9981175404552767,
+    "detailed_balance_err": 1.3955131207836974e-12
+  },
+  "bis_allylic_D": {
+    "V_f_eV": 0.46708419073246493,
+    "V_r_eV": 0.6467882192554208,
+    "dE_eV": -0.17970402852295592,
+    "k_f_s": 164273463.76929682,
+    "k_r_s": 263277.87075461453,
+    "k_relax_s": 164536741.64005145,
+    "P_right_eq": 0.9983998840129545,
+    "detailed_balance_err": 1.0124636198928417e-10
+  },
+  "kie_lpo_openq": 10.845891926894629,
+  "phase_boundaries": [
+    {
+      "gpx4_inh": 0.0,
+      "gpx4_inh_pct": 0.0,
+      "R0_health_x0": 1.746031746031746,
+      "R0_tumor_x0": 5.766233766233766,
+      "sel_x0": 7.030928218162062,
+      "x_D_safe_pct": 7.5,
+      "x_D_max_pct": 35.04,
+      "window_width_pct": 27.54,
+      "x_D_opt_pct": 14.500000000000002,
+      "R0_health_opt": 0.6849766490654202,
+      "R0_tumor_opt": 2.2621212311284453,
+      "sel_opt": 13139.688824290793,
+      "tumor_kill_rel_opt_pct": 50.89988547723113,
+      "health_dmg_rel_opt_pct": 0.02723606668991247
+    },
+    {
+      "gpx4_inh": 0.2,
+      "gpx4_inh_pct": 20.0,
+      "R0_health_x0": 2.1235521235521233,
+      "R0_tumor_x0": 6.7477203647416415,
+      "sel_x0": 5.417779070783047,
+      "x_D_safe_pct": 10.92,
+      "x_D_max_pct": 39.660000000000004,
+      "window_width_pct": 28.74,
+      "x_D_opt_pct": 17.92,
+      "R0_health_opt": 0.7113169781887689,
+      "R0_tumor_opt": 2.260254413478742,
+      "sel_opt": 14753.212723161807,
+      "tumor_kill_rel_opt_pct": 45.89366574574328,
+      "health_dmg_rel_opt_pct": 0.016853396370300124
+    },
+    {
+      "gpx4_inh": 0.35,
+      "gpx4_inh_pct": 35.0,
+      "R0_health_x0": 2.5345622119815667,
+      "R0_tumor_x0": 7.735191637630663,
+      "sel_x0": 4.464612607202093,
+      "x_D_safe_pct": 14.39,
+      "x_D_max_pct": 43.77,
+      "window_width_pct": 29.380000000000006,
+      "x_D_opt_pct": 21.39,
+      "R0_health_opt": 0.7320106048710613,
+      "R0_tumor_opt": 2.2340119657306627,
+      "sel_opt": 16046.186159097977,
+      "tumor_kill_rel_opt_pct": 41.19432472155677,
+      "health_dmg_rel_opt_pct": 0.01146170807651766
+    },
+    {
+      "gpx4_inh": 0.5,
+      "gpx4_inh_pct": 50.0,
+      "R0_health_x0": 3.142857142857143,
+      "R0_tumor_x0": 9.061224489795919,
+      "sel_x0": 3.6152175906232245,
+      "x_D_safe_pct": 19.1,
+      "x_D_max_pct": 48.58,
+      "window_width_pct": 29.48,
+      "x_D_opt_pct": 26.1,
+      "R0_health_opt": 0.7531306900959474,
+      "R0_tumor_opt": 2.171363807809095,
+      "sel_opt": 17264.60992138454,
+      "tumor_kill_rel_opt_pct": 35.307867126548445,
+      "health_dmg_rel_opt_pct": 0.007393484295592404
+    },
+    {
+      "gpx4_inh": 0.6,
+      "gpx4_inh_pct": 60.0,
+      "R0_health_x0": 3.7414965986394555,
+      "R0_tumor_x0": 10.23041474654378,
+      "sel_x0": 3.068679510461655,
+      "x_D_safe_pct": 23.31,
+      "x_D_max_pct": 52.28,
+      "window_width_pct": 28.970000000000006,
+      "x_D_opt_pct": 30.310000000000002,
+      "R0_health_opt": 0.7668307219210985,
+      "R0_tumor_opt": 2.096753563399508,
+      "sel_opt": 17860.98157992435,
+      "tumor_kill_rel_opt_pct": 30.45994684130412,
+      "health_dmg_rel_opt_pct": 0.005233296632852642
+    },
+    {
+      "gpx4_inh": 0.7,
+      "gpx4_inh_pct": 70.0,
+      "R0_health_x0": 4.621848739495798,
+      "R0_tumor_x0": 11.746031746031745,
+      "sel_x0": 2.5134323861568806,
+      "x_D_safe_pct": 28.83,
+      "x_D_max_pct": 56.47,
+      "window_width_pct": 27.639999999999997,
+      "x_D_opt_pct": 35.83,
+      "R0_health_opt": 0.7799013330492595,
+      "R0_tumor_opt": 1.982052276719128,
+      "sel_opt": 17936.088036672823,
+      "tumor_kill_rel_opt_pct": 24.656630200861706,
+      "health_dmg_rel_opt_pct": 0.003455200083408807
+    },
+    {
+      "gpx4_inh": 0.8,
+      "gpx4_inh_pct": 80.0,
+      "R0_health_x0": 6.043956043956046,
+      "R0_tumor_x0": 13.7888198757764,
+      "sel_x0": 1.9281524584363723,
+      "x_D_safe_pct": 36.410000000000004,
+      "x_D_max_pct": 61.24000000000001,
+      "window_width_pct": 24.830000000000002,
+      "x_D_opt_pct": 43.410000000000004,
+      "R0_health_opt": 0.7904578000045359,
+      "R0_tumor_opt": 1.8033685460973048,
+      "sel_opt": 16833.69104585051,
+      "tumor_kill_rel_opt_pct": 17.634716695612987,
+      "health_dmg_rel_opt_pct": 0.002019902958766532
+    },
+    {
+      "gpx4_inh": 0.85,
+      "gpx4_inh_pct": 85.0,
+      "R0_health_x0": 7.1428571428571415,
+      "R0_tumor_x0": 15.102040816326529,
+      "sel_x0": 1.6179028869434862,
+      "x_D_safe_pct": 41.36,
+      "x_D_max_pct": 63.88,
+      "window_width_pct": 22.52,
+      "x_D_opt_pct": 48.36,
+      "R0_health_opt": 0.79390906109564,
+      "R0_tumor_opt": 1.6785505863164962,
+      "sel_opt": 15380.527785276685,
+      "tumor_kill_rel_opt_pct": 13.624318285620282,
+      "health_dmg_rel_opt_pct": 0.001433164335754649
+    }
+  ],
+  "slices": {
+    "inh_55pct": [
+      {
+        "x_D": 2.5e-05,
+        "x_D_pct": 0.0025,
+        "R0_health": 3.4153569601340625,
+        "R0_tumor": 9.608161233302768,
+        "health_dmg_pct": 99.98586318411292,
+        "tumor_kill_pct": 99.99276764620956,
+        "selectivity_T_over_H": 3.341956588518444
+      },
+      {
+        "x_D": 0.00015,
+        "x_D_pct": 0.015,
+        "R0_health": 3.411401384825759,
+        "R0_tumor": 9.597033317311475,
+        "health_dmg_pct": 99.91518718589958,
+        "tumor_kill_pct": 99.95660925630781,
+        "selectivity_T_over_H": 3.343111214713976
+      },
+      {
+        "x_D": 0.0,
+        "x_D_pct": 0.0,
+        "R0_health": 3.416149068322982,
+        "R0_tumor": 9.61038961038961,
+        "health_dmg_pct": 100.0,
+        "tumor_kill_pct": 100.0,
+        "selectivity_T_over_H": 3.3417258277030646
+      },
+      {
+        "x_D": 0.05,
+        "x_D_pct": 5.0,
+        "R0_health": 2.2990512634705818,
+        "R0_tumor": 6.467744215581702,
+        "health_dmg_pct": 72.80336528354266,
+        "tumor_kill_pct": 85.9856073229732,
+        "selectivity_T_over_H": 3.946800037097559
+      },
+      {
+        "x_D": 0.1,
+        "x_D_pct": 10.0,
+        "R0_health": 1.6909085720043253,
+        "R0_tumor": 4.756903123225392,
+        "health_dmg_pct": 47.76210406847656,
+        "tumor_kill_pct": 72.87229564121974,
+        "selectivity_T_over_H": 5.0985867816699155
+      },
+      {
+        "x_D": 0.15,
+        "x_D_pct": 15.0,
+        "R0_health": 1.3084314481532557,
+        "R0_tumor": 3.6809096276972584,
+        "health_dmg_pct": 24.87778824696988,
+        "tumor_kill_pct": 60.66006633801169,
+        "selectivity_T_over_H": 8.148204670751024
+      },
+      {
+        "x_D": 0.2,
+        "x_D_pct": 20.0,
+        "R0_health": 1.0456697934322445,
+        "R0_tumor": 2.9417024602011232,
+        "health_dmg_pct": 4.181077005334217,
+        "tumor_kill_pct": 49.348921707457556,
+        "selectivity_T_over_H": 39.44212604281493
+      },
+      {
+        "x_D": 0.25,
+        "x_D_pct": 25.0,
+        "R0_health": 0.8540231190610869,
+        "R0_tumor": 2.4025576010611074,
+        "health_dmg_pct": 0.011562698543107212,
+        "tumor_kill_pct": 38.93886585191773,
+        "selectivity_T_over_H": 11253.689027150818
+      },
+      {
+        "x_D": 0.3,
+        "x_D_pct": 30.0,
+        "R0_health": 0.708062247010038,
+        "R0_tumor": 1.9919370982001399,
+        "health_dmg_pct": 0.004796615600159458,
+        "tumor_kill_pct": 29.429906900821546,
+        "selectivity_T_over_H": 20503.348234555753
+      },
+      {
+        "x_D": 0.35,
+        "x_D_pct": 35.0,
+        "R0_health": 0.5931907159233687,
+        "R0_tumor": 1.6687778487629317,
+        "health_dmg_pct": 0.0028840113333058917,
+        "tumor_kill_pct": 20.822063559050573,
+        "selectivity_T_over_H": 24126.683129776018
+      },
+      {
+        "x_D": 0.4,
+        "x_D_pct": 40.0,
+        "R0_health": 0.5004316160327916,
+        "R0_tumor": 1.407825802459192,
+        "health_dmg_pct": 0.0019813262188130994,
+        "tumor_kill_pct": 13.115390590719336,
+        "selectivity_T_over_H": 22120.556958901732
+      },
+      {
+        "x_D": 0.45,
+        "x_D_pct": 45.0,
+        "R0_health": 0.42396065968596625,
+        "R0_tumor": 1.192695938488454,
+        "health_dmg_pct": 0.001455744744414721,
+        "tumor_kill_pct": 6.31014651872378,
+        "selectivity_T_over_H": 14485.217741031744
+      },
+      {
+        "x_D": 0.5,
+        "x_D_pct": 50.0,
+        "R0_health": 0.3598339130739132,
+        "R0_tumor": 1.012293090994711,
+        "health_dmg_pct": 0.0011117937138518253,
+        "tumor_kill_pct": 0.4198610735087615,
+        "selectivity_T_over_H": 1261.9792466090132
+      },
+      {
+        "x_D": 0.6,
+        "x_D_pct": 60.0,
+        "R0_health": 0.25831889407820124,
+        "R0_tumor": 0.7267086904480967,
+        "health_dmg_pct": 0.0006889006980517127,
+        "tumor_kill_pct": 0.0005246111340481037,
+        "selectivity_T_over_H": 2.5447885030558424
+      }
+    ],
+    "inh_80pct": [
+      {
+        "x_D": 2.5e-05,
+        "x_D_pct": 0.0025,
+        "R0_health": 6.0425546217756505,
+        "R0_tumor": 13.78562263908658,
+        "health_dmg_pct": 99.99086326619172,
+        "tumor_kill_pct": 99.99364764446099,
+        "selectivity_T_over_H": 1.9282061504001151
+      },
+      {
+        "x_D": 0.00015,
+        "x_D_pct": 0.015,
+        "R0_health": 6.03555629623019,
+        "R0_tumor": 13.769656498751246,
+        "health_dmg_pct": 99.94518427290068,
+        "tumor_kill_pct": 99.96188864664525,
+        "selectivity_T_over_H": 1.928474720879896
+      },
+      {
+        "x_D": 0.0,
+        "x_D_pct": 0.0,
+        "R0_health": 6.043956043956046,
+        "R0_tumor": 13.7888198757764,
+        "health_dmg_pct": 100.0,
+        "tumor_kill_pct": 100.0,
+        "selectivity_T_over_H": 1.9281524584363723
+      },
+      {
+        "x_D": 0.05,
+        "x_D_pct": 5.0,
+        "R0_health": 4.067552235371029,
+        "R0_tumor": 9.27980691800853,
+        "health_dmg_pct": 82.34965532518963,
+        "tumor_kill_pct": 87.66575417987052,
+        "selectivity_T_over_H": 2.0526247350411335
+      },
+      {
+        "x_D": 0.1,
+        "x_D_pct": 10.0,
+        "R0_health": 2.9916074735461144,
+        "R0_tumor": 6.825121872453822,
+        "health_dmg_pct": 65.94618708368593,
+        "tumor_kill_pct": 76.0728096516864,
+        "selectivity_T_over_H": 2.2242373886442284
+      },
+      {
+        "x_D": 0.15,
+        "x_D_pct": 15.0,
+        "R0_health": 2.314917177501914,
+        "R0_tumor": 5.281305118000414,
+        "health_dmg_pct": 50.789613430734725,
+        "tumor_kill_pct": 65.22116666513674,
+        "selectivity_T_over_H": 2.4760250049741828
+      },
+      {
+        "x_D": 0.2,
+        "x_D_pct": 20.0,
+        "R0_health": 1.8500311729955095,
+        "R0_tumor": 4.220703529853786,
+        "health_dmg_pct": 36.87997465495416,
+        "tumor_kill_pct": 55.11082559102889,
+        "selectivity_T_over_H": 2.8812946549985248
+      },
+      {
+        "x_D": 0.25,
+        "x_D_pct": 25.0,
+        "R0_health": 1.5109639798773078,
+        "R0_tumor": 3.4471478623920233,
+        "health_dmg_pct": 24.21738169064594,
+        "tumor_kill_pct": 45.74178700486329,
+        "selectivity_T_over_H": 3.641894082247816
+      },
+      {
+        "x_D": 0.3,
+        "x_D_pct": 30.0,
+        "R0_health": 1.2527255139408364,
+        "R0_tumor": 2.8579967061132443,
+        "health_dmg_pct": 12.80229176937092,
+        "tumor_kill_pct": 37.11405185068863,
+        "selectivity_T_over_H": 5.589745305574823
+      },
+      {
+        "x_D": 0.35,
+        "x_D_pct": 35.0,
+        "R0_health": 1.0494912666336524,
+        "R0_tumor": 2.3943334351815975,
+        "health_dmg_pct": 2.6416357540439903,
+        "tumor_kill_pct": 29.22762179235742,
+        "selectivity_T_over_H": 21.333490329584624
+      },
+      {
+        "x_D": 0.4,
+        "x_D_pct": 40.0,
+        "R0_health": 0.8853790129810928,
+        "R0_tumor": 2.0199239774414495,
+        "health_dmg_pct": 0.004134075094193745,
+        "tumor_kill_pct": 22.082500061115482,
+        "selectivity_T_over_H": 10299.383976130961
+      },
+      {
+        "x_D": 0.45,
+        "x_D_pct": 45.0,
+        "R0_health": 0.7500842440597864,
+        "R0_tumor": 1.711259390005173,
+        "health_dmg_pct": 0.0016071816557764241,
+        "tumor_kill_pct": 15.678693869791521,
+        "selectivity_T_over_H": 18809.89122882027
+      },
+      {
+        "x_D": 0.5,
+        "x_D_pct": 50.0,
+        "R0_health": 0.6366292308230772,
+        "R0_tumor": 1.452420521861977,
+        "health_dmg_pct": 0.0009382425823540117,
+        "tumor_kill_pct": 10.016223275494502,
+        "selectivity_T_over_H": 20584.021548496883
+      },
+      {
+        "x_D": 0.6,
+        "x_D_pct": 60.0,
+        "R0_health": 0.4570257356768176,
+        "R0_tumor": 1.0426689906429214,
+        "health_dmg_pct": 0.00045076823817965925,
+        "tumor_kill_pct": 0.9169943391417906,
+        "selectivity_T_over_H": 3922.425627254998
+      }
+    ]
+  },
+  "differential_dilution_bonus": {
+    "gpx4_inh_pct": 60.0,
+    "x_D_health_pct": 24.0,
+    "x_D_tumor_pct": 14.4,
+    "R0_health": 0.9726673483724443,
+    "R0_tumor": 4.032884437989796,
+    "health_dmg_pct": 0.05533614224375856,
+    "tumor_kill_pct": 62.9838432448928,
+    "selectivity_T_over_H": 3492.784668731245
+  },
+  "unified_map": [
+    {
+      "channel": "ATP synthase c8-ring (upper bound)",
+      "KIE": 29.257409214179766,
+      "shift_150_to_25_ppm_pct": 0.3529682659589639,
+      "shift_1pct_D_pct": -21.70131787824221,
+      "shift_20pct_D_pct": -84.90203183124146,
+      "shift_50pct_D_pct": -93.36203173065127
+    },
+    {
+      "channel": "Bis-allylic C-H/C-D (single step)",
+      "KIE": 10.845891926894629,
+      "shift_150_to_25_ppm_pct": 0.12304336229500556,
+      "shift_1pct_D_pct": -8.828917839226635,
+      "shift_20pct_D_pct": -66.27090885746071,
+      "shift_50pct_D_pct": -83.09157486883187
+    },
+    {
+      "channel": "DNA 5mC-G + Pol 2D (Paper XIII)",
+      "KIE": 22.9,
+      "shift_150_to_25_ppm_pct": 0.27360020388838,
+      "shift_1pct_D_pct": -17.696062346185403,
+      "shift_20pct_D_pct": -81.35157992565057,
+      "shift_50pct_D_pct": -91.60430962343096
+    },
+    {
+      "channel": "SLO-1 lipoxygenase (Knapp+02)",
+      "KIE": 80.0,
+      "shift_150_to_25_ppm_pct": 0.985553531774741,
+      "shift_1pct_D_pct": -43.47206703910616,
+      "shift_20pct_D_pct": -93.97708333333334,
+      "shift_50pct_D_pct": -97.5016049382716
+    }
+  ]
+}

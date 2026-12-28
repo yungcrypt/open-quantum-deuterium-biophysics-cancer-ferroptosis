@@ -1,0 +1,159 @@
+{
+  "saddle_node_S_crit": 0.6647507106092577,
+  "saddle_node_R_crit": 0.5032,
+  "n_cells_mc": 100000,
+  "smearing_rows": [
+    {
+      "CV": 0.02,
+      "CV_pct": 2.0,
+      "flip_atp_ddw_pct": 6.818000000000001,
+      "flip_slo1_ddw_pct": 18.600000000000005,
+      "flip_20pct_drug_pct": 49.782000000000004,
+      "analytic_bound_atp_pct": 7.001437021045144,
+      "analytic_bound_slo1_pct": 19.667854423790633
+    },
+    {
+      "CV": 0.05,
+      "CV_pct": 5.0,
+      "flip_atp_ddw_pct": 2.7380000000000013,
+      "flip_slo1_ddw_pct": 7.756000000000002,
+      "flip_20pct_drug_pct": 50.074,
+      "analytic_bound_atp_pct": 2.8005748084180575,
+      "analytic_bound_slo1_pct": 7.8671417695162535
+    },
+    {
+      "CV": 0.1,
+      "CV_pct": 10.0,
+      "flip_atp_ddw_pct": 1.4429999999999943,
+      "flip_slo1_ddw_pct": 3.970999999999991,
+      "flip_20pct_drug_pct": 45.153999999999996,
+      "analytic_bound_atp_pct": 1.4002874042090288,
+      "analytic_bound_slo1_pct": 3.9335708847581268
+    },
+    {
+      "CV": 0.15,
+      "CV_pct": 15.0,
+      "flip_atp_ddw_pct": 0.9650000000000047,
+      "flip_slo1_ddw_pct": 2.6249999999999996,
+      "flip_20pct_drug_pct": 36.575,
+      "analytic_bound_atp_pct": 0.9335249361393526,
+      "analytic_bound_slo1_pct": 2.6223805898387513
+    },
+    {
+      "CV": 0.2,
+      "CV_pct": 20.0,
+      "flip_atp_ddw_pct": 0.6690000000000085,
+      "flip_slo1_ddw_pct": 2.0060000000000078,
+      "flip_20pct_drug_pct": 29.662,
+      "analytic_bound_atp_pct": 0.7001437021045144,
+      "analytic_bound_slo1_pct": 1.9667854423790634
+    },
+    {
+      "CV": 0.25,
+      "CV_pct": 25.0,
+      "flip_atp_ddw_pct": 0.5840000000000012,
+      "flip_slo1_ddw_pct": 1.6300000000000037,
+      "flip_20pct_drug_pct": 24.848,
+      "analytic_bound_atp_pct": 0.5601149616836115,
+      "analytic_bound_slo1_pct": 1.5734283539032508
+    }
+  ],
+  "compounding_rows": [
+    {
+      "mechanism": "ATP synthase DDW (0.35%)",
+      "delta_rate": 0.00351,
+      "cell_count_ratio_30gen": 0.9296116152121771,
+      "reduction_30gen_pct": 7.038838478782294
+    },
+    {
+      "mechanism": "Record SLO-1 DDW (0.99%)",
+      "delta_rate": 0.00986,
+      "cell_count_ratio_30gen": 0.8146204856214067,
+      "reduction_30gen_pct": 18.537951437859334
+    },
+    {
+      "mechanism": "1% D2O / targeted (21.7%)",
+      "delta_rate": 0.217,
+      "cell_count_ratio_30gen": 0.010972225591703105,
+      "reduction_30gen_pct": 98.9027774408297
+    }
+  ],
+  "irms_precision_permil": 2.0,
+  "metabolomics_rows": [
+    {
+      "phenotype": "Healthy Oxidative Cell",
+      "flux_weights": {
+        "oxPPP": 0.25,
+        "ME1": 0.3,
+        "IDH1": 0.2,
+        "NNT": 0.25
+      },
+      "d2H_NADPH_permil": -182.5,
+      "d2H_lipid_permil": -153.75,
+      "shift_vs_healthy_permil": 0.0,
+      "shift_mc_std_permil": 0.0,
+      "irms_snr_sigma": 0.0,
+      "lipid_D_ppm": 131.81189999999998
+    },
+    {
+      "phenotype": "Warburg / High-oxPPP Tumor",
+      "flux_weights": {
+        "oxPPP": 0.72,
+        "ME1": 0.14,
+        "IDH1": 0.1,
+        "NNT": 0.04
+      },
+      "d2H_NADPH_permil": -269.0,
+      "d2H_lipid_permil": -197.0,
+      "shift_vs_healthy_permil": -43.25,
+      "shift_mc_std_permil": 11.313753118725808,
+      "irms_snr_sigma": 21.625,
+      "lipid_D_ppm": 125.07527999999998
+    },
+    {
+      "phenotype": "IDH1-Mutant Glioma (2-HG)",
+      "flux_weights": {
+        "oxPPP": 0.8,
+        "ME1": 0.15,
+        "IDH1": 0.0,
+        "NNT": 0.05
+      },
+      "d2H_NADPH_permil": -275.0,
+      "d2H_lipid_permil": -200.0,
+      "shift_vs_healthy_permil": -46.25,
+      "shift_mc_std_permil": 13.422222679092991,
+      "irms_snr_sigma": 23.125,
+      "lipid_D_ppm": 124.608
+    },
+    {
+      "phenotype": "Glutamine-Driven ME1 Tumor",
+      "flux_weights": {
+        "oxPPP": 0.2,
+        "ME1": 0.65,
+        "IDH1": 0.1,
+        "NNT": 0.05
+      },
+      "d2H_NADPH_permil": -190.0,
+      "d2H_lipid_permil": -157.5,
+      "shift_vs_healthy_permil": -3.75,
+      "shift_mc_std_permil": 4.681369851270391,
+      "irms_snr_sigma": 1.875,
+      "lipid_D_ppm": 131.2278
+    },
+    {
+      "phenotype": "NNT-Overexpressing OXPHOS",
+      "flux_weights": {
+        "oxPPP": 0.15,
+        "ME1": 0.2,
+        "IDH1": 0.15,
+        "NNT": 0.5
+      },
+      "d2H_NADPH_permil": -140.0,
+      "d2H_lipid_permil": -132.5,
+      "shift_vs_healthy_permil": 21.25,
+      "shift_mc_std_permil": 2.9022146931550945,
+      "irms_snr_sigma": 10.625,
+      "lipid_D_ppm": 135.12179999999998
+    }
+  ]
+}
